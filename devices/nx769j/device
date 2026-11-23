@@ -1,0 +1,5 @@
+# Nubia RedMagic 9S Pro (NX769J)
+name='Nubia RedMagic 9S Pro'
+vendor=qcom
+soc=sm8650
+boot=android-gki
