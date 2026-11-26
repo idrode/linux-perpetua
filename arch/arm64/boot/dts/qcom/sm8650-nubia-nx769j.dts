@@ -72,6 +72,9 @@
 		/* Stock 2.7 V headset mic limit (qcom,msm-mbhc-hs-mic-max-threshold-mv) */
 		qcom,mbhc-headset-vthreshold-microvolt = <2700000>;
 		qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
+
+		/* Stock qcom,msm-mbhc-hphl-swh = <1>, qcom,msm-mbhc-gnd-swh = <0> */
+		qcom,ground-jack-type-normally-closed;
 		qcom,rx-device = <&wcd_rx>;
 		qcom,tx-device = <&wcd_tx>;
 
