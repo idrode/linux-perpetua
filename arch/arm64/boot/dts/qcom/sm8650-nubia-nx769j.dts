@@ -92,7 +92,7 @@
 	gpio-keys {
 		compatible = "gpio-keys";
 
-		pinctrl-0 = <&volume_up_n>;
+		pinctrl-0 = <&volume_up_n>, <&game_switch_default>;
 		pinctrl-names = "default";
 
 		key-volume-up {
@@ -102,6 +102,19 @@
 			debounce-interval = <15>;
 			linux,can-disable;
 			wakeup-source;
+		};
+
+		/*
+		 * Game mode slider. Stock (gpio-keys_nubia game_sw) reads
+		 * GPIO 65, its complement on GPIO 182, and reports it as
+		 * SW_PEN_INSERTED, as on the NX809J.
+		 */
+		switch-game-mode {
+			label = "Game Mode Switch";
+			linux,input-type = <EV_SW>;
+			linux,code = <SW_PEN_INSERTED>;
+			gpios = <&tlmm 65 GPIO_ACTIVE_HIGH>;
+			debounce-interval = <30>;
 		};
 	};
 
@@ -1163,6 +1176,13 @@
 		drive-strength = <16>;
 		bias-pull-up;
 		input-enable;
+	};
+
+	game_switch_default: game-switch-default-state {
+		pins = "gpio65";
+		function = "gpio";
+		output-disable;
+		bias-disable;
 	};
 
 	mdp_vsync: mdp-vsync-state {
