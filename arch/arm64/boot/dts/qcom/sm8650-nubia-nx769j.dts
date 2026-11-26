@@ -41,7 +41,7 @@
 	};
 
 	chosen {
-		bootargs = "rdinit=/init console=tty0 panic=0 loglevel=7 log_buf_len=2M bootconfig";
+		bootargs = "rdinit=/init console=tty0 panic=0 softlockup_panic=1 hung_task_panic=1 hung_task_timeout_secs=30 sysctl.kernel.panic_on_rcu_stall=1 loglevel=7 log_buf_len=2M clk_ignore_unused pd_ignore_unused regulator_ignore_unused bootconfig";
 		stdout-path = "serial0:115200n8";
 
 		/*
