@@ -1080,7 +1080,7 @@
 		vcc-supply = <&vreg_l9b_2p9>;
 
 		firmware-name = "qcom/sm8650/nubia/nx769j/aw9620x_reg_1.bin";
-		linux,code = <KEY_F8>;
+		linux,code = <KEY_MACRO2>;
 	};
 };
 
@@ -1101,7 +1101,7 @@
 		vcc-supply = <&vreg_l9b_2p9>;
 
 		firmware-name = "qcom/sm8650/nubia/nx769j/aw9620x_reg_0.bin";
-		linux,code = <KEY_F7>;
+		linux,code = <KEY_MACRO1>;
 	};
 };
 
