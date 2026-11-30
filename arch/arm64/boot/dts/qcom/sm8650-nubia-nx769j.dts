@@ -167,6 +167,11 @@
 		pwms = <&pm8550_pwm 3 1000000>;
 		fan-supply = <&vreg_fan>;
 		interrupts-extended = <&tlmm 174 IRQ_TYPE_EDGE_FALLING>;
+		/*
+		 * Off, then from 16/255 (12 is the lowest that starts it from a
+		 * stop) to 128, where the speed stops rising (about 13000 rpm).
+		 */
+		cooling-levels = <0 16 24 32 40 48 56 64 80 96 112 128>;
 		#cooling-cells = <2>;
 
 		pinctrl-0 = <&fan_pwm_default>, <&fan_tach_default>;
@@ -1581,4 +1586,66 @@
 
 &xo_board {
 	clock-frequency = <76800000>;
+};
+
+/*
+ * The fan follows the prime core and GPU sensors: it starts at 40 C and
+ * goes up one level every 4 C to full speed at 80 C; each level holds
+ * until 2 C below its trip.
+ */
+#define FAN_TRIP(zone, n, temp)						\
+	zone##_fan##n: fan##n {						\
+		temperature = <temp>;					\
+		hysteresis = <2000>;					\
+		type = "active";					\
+	};
+
+#define FAN_MAP(zone, n)						\
+	map-fan##n {							\
+		trip = <&zone##_fan##n>;				\
+		cooling-device = <&fan n n>;				\
+	};
+
+#define FAN_TRIPS(zone)							\
+	FAN_TRIP(zone, 1, 40000)					\
+	FAN_TRIP(zone, 2, 44000)					\
+	FAN_TRIP(zone, 3, 48000)					\
+	FAN_TRIP(zone, 4, 52000)					\
+	FAN_TRIP(zone, 5, 56000)					\
+	FAN_TRIP(zone, 6, 60000)					\
+	FAN_TRIP(zone, 7, 64000)					\
+	FAN_TRIP(zone, 8, 68000)					\
+	FAN_TRIP(zone, 9, 72000)					\
+	FAN_TRIP(zone, 10, 76000)					\
+	FAN_TRIP(zone, 11, 80000)
+
+#define FAN_MAPS(zone)							\
+	FAN_MAP(zone, 1)						\
+	FAN_MAP(zone, 2)						\
+	FAN_MAP(zone, 3)						\
+	FAN_MAP(zone, 4)						\
+	FAN_MAP(zone, 5)						\
+	FAN_MAP(zone, 6)						\
+	FAN_MAP(zone, 7)						\
+	FAN_MAP(zone, 8)						\
+	FAN_MAP(zone, 9)						\
+	FAN_MAP(zone, 10)						\
+	FAN_MAP(zone, 11)
+
+&cpu7_top_thermal {
+	cooling-maps {
+		FAN_MAPS(cpu7_top)
+	};
+};
+
+&{/thermal-zones/cpu7-top-thermal/trips} {
+	FAN_TRIPS(cpu7_top)
+};
+
+&gpu0_cooling_maps {
+	FAN_MAPS(gpu0)
+};
+
+&gpu0_trips {
+	FAN_TRIPS(gpu0)
 };
