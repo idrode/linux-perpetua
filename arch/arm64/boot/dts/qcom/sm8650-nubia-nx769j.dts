@@ -1114,6 +1114,12 @@
 	status = "okay";
 };
 
+&ipa {
+	firmware-name = "qcom/sm8650/nubia/nx769j/ipa_fws.mdt";
+
+	status = "okay";
+};
+
 &mdss {
 	status = "okay";
 };
