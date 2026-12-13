@@ -388,6 +388,7 @@ static const struct of_device_id tee_fp_of_match[] = {
 	{ .compatible = "goodix,g3s", .data = &tee_fp_goodix_g3s_data },
 	{ .compatible = "goodix,gf3626", .data = &tee_fp_goodix_g3s_data },
 	{ .compatible = "goodix,g6", .data = &tee_fp_10ms_data },
+	{ .compatible = "goodix,gf96xx", .data = &tee_fp_10ms_data },
 	{ .compatible = "goodix,gum5228", .data = &tee_fp_5ms_data },
 	{ .compatible = "jiiov,jv0307", .data = &tee_fp_10ms_data },
 	{ }
