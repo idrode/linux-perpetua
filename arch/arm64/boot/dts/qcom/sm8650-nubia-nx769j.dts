@@ -1112,6 +1112,7 @@
 
 		firmware-name = "qcom/sm8650/nubia/nx769j/aw9620x_reg_1.bin";
 		linux,code = <KEY_MACRO2>;
+		panel = <&panel0>;
 	};
 };
 
@@ -1133,6 +1134,7 @@
 
 		firmware-name = "qcom/sm8650/nubia/nx769j/aw9620x_reg_0.bin";
 		linux,code = <KEY_MACRO1>;
+		panel = <&panel0>;
 	};
 };
 
@@ -1155,7 +1157,7 @@
 
 	status = "okay";
 
-	panel@0 {
+	panel0: panel@0 {
 		compatible = "nubia,nx769j-rm692h0", "raydium,rm692h0";
 		reg = <0>;
 
