@@ -57,6 +57,21 @@
 		};
 	};
 
+	/*
+	 * Goodix GF96xx optical sensor under the display. Stock goodix_fp:
+	 * reset GPIO 89, interrupt GPIO 92, supply switched with GPIO 93, and
+	 * the SPI bus (QUP 3) belongs to the secure world.
+	 */
+	fingerprint {
+		compatible = "goodix,gf96xx";
+		reset-gpios = <&tlmm 89 GPIO_ACTIVE_LOW>;
+		interrupt-gpios = <&tlmm 92 GPIO_ACTIVE_HIGH>;
+		vdd-supply = <&vreg_fp_pwr>;
+
+		pinctrl-0 = <&fingerprint_reset_default>;
+		pinctrl-names = "default";
+	};
+
 	wcd939x: audio-codec {
 		compatible = "qcom,wcd9395-codec", "qcom,wcd9390-codec";
 
@@ -199,6 +214,17 @@
 		enable-active-high;
 
 		pinctrl-0 = <&fan_en_default>;
+		pinctrl-names = "default";
+	};
+
+	/* Fingerprint sensor supply, switched with GPIO 93 (stock goodix,gpio_pwr) */
+	vreg_fp_pwr: regulator-fp-pwr {
+		compatible = "regulator-fixed";
+		regulator-name = "fp_pwr";
+		gpio = <&tlmm 93 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+
+		pinctrl-0 = <&fingerprint_pwr_default>;
 		pinctrl-names = "default";
 	};
 
@@ -1419,6 +1445,20 @@
 		pins = "gpio65";
 		function = "gpio";
 		output-disable;
+		bias-disable;
+	};
+
+	fingerprint_pwr_default: fingerprint-pwr-default-state {
+		pins = "gpio93";
+		function = "gpio";
+		drive-strength = <8>;
+		bias-disable;
+	};
+
+	fingerprint_reset_default: fingerprint-reset-default-state {
+		pins = "gpio89";
+		function = "gpio";
+		drive-strength = <8>;
 		bias-disable;
 	};
 
